@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP Biology Interactive Study Guide</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 0; font-size: 2.5rem; }
+        h2 { color: var(--primary-color); border-bottom: 2px solid var(--accent-color); padding-bottom: 5px; }
+        h3 { color: #16a085; }
+
+        .topic-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        ul, ol { padding-left: 25px; }
+        li { margin-bottom: 8px; }
+
+        /* Interactive Elements */
+        .interactive-box {
+            background: #edf2f7;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .concept-check {
+            font-weight: bold;
+            color: #2c3e50;
+            cursor: pointer;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        .answer {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #fff;
+            border: 1px dashed #cbd5e0;
+            border-radius: 4px;
+        }
+
+        .answer.show {
+            display: block;
+        }
+
+        .btn-toggle {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-toggle:hover {
+            background: #2980b9;
+        }
+
+        .vocab-term {
+            font-weight: bold;
+            color: #e67e22;
+            border-bottom: 1px dashed #e67e22;
+            cursor: help;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: left;
+        }
+
+        th { background-color: #f8f9fa; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>AP Biology Review</h1>
+        <p>Interactive Study Notes: Energetics, Communication, Heredity, & Expression</p>
+        <p>John Park AP Biology P1</p>
+    </header>
+
+    <section class="topic-card" id="energetics">
+        <h2>1. Cellular Energetics (Unit 3)</h2>
+        <p>Cells require a constant input of energy to maintain order, grow, and reproduce. Enzymes act as biological catalysts to facilitate these metabolic pathways.</p>
+        
+        <h3>Enzymes & Metabolism</h3>
+        <ul>
+            <li><span class="vocab-term" title="The specific region of an enzyme where the substrate binds and the reaction takes place.">Active Site</span>: Formed by a specific 3D tertiary protein structure; highly specific to the substrate.</li>
+            <li><strong>Activation Energy (E<sub>a</sub>)</strong>: Enzymes lower this barrier to speed up reactions without changing the overall free energy change (&Delta;G).</li>
+            <li><strong>Denaturation</strong>: High temperatures or extreme pH disrupt weak chemical bonds (hydrogen bonds) changing enzyme shape, eliminating functionality.</li>
+        </ul>
+
+        <h3>Cellular Respiration</h3>
+        <p>The systematic breakdown of glucose to generate ATP. Equation: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub> &rarr; 6CO<sub>2</sub> + 6H<sub>2</sub>O + ATP</p>
+        <ol>
+            <li><strong>Glycolysis</strong>: Occurs in the cytoplasm. Anaerobic. Converts glucose into 2 pyruvate molecules, yielding a net of 2 ATP and 2 NADH.</li>
+            <li><strong>Pyruvate Oxidation</strong>: Pyruvate enters mitochondrial matrix; converted to Acetyl-CoA, releasing CO<sub>2</sub> and making NADH.</li>
+            <li><strong>Krebs (Citric Acid) Cycle</strong>: In the matrix. Acetyl-CoA yields FADH<sub>2</sub>, NADH, ATP, and releases CO<sub>2</sub> as waste.</li>
+        </ol>
+
+        <h3>Photosynthesis</h3>
+        <p>Capturing light energy to store as chemical energy in sugars. Equation: 6CO<sub>2</sub> + 6H<sub>2</sub>O &rarr; C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6O<sub>2</sub></p>
+        <ul>
+            <li><strong>Light-Dependent Reactions</strong>: Occur in the thylakoid membranes. Chlorophyll absorbs light, exciting electrons down an ETC to produce NADPH and ATP. Water is split (photolysis), releasing O<sub>2</sub>.</li>
+            <li><strong>Calvin Cycle (Light-Independent)</strong>: Occurs in the stroma. Uses ATP and NADPH from light reactions along with CO<sub>2</sub> to synthesize G3P (sugars) via the enzyme Rubisco.</li>
+        </ul>
+
+        <div class="interactive-box">
+            <span class="concept-check">💡 Quick Check: What happens to the rate of an enzyme-catalyzed reaction if you double the substrate concentration when the enzyme is already saturated?</span>
+            <button class="btn-toggle" onclick="toggleAnswer('q1')">Show Answer</button>
+            <div id="q1" class="answer">
+                The rate stays the same. At saturation, all active sites are occupied. The enzyme concentration becomes the limiting factor.
+            </div>
+        </div>
+    </section>
+
+    <section class="topic-card" id="proton-gradient">
+        <h2>2. The Proton Gradient & Chemiosmosis</h2>
+        <p>The generation of an electrochemical gradient across a membrane is a foundational mechanism for ATP production in both cellular respiration and photosynthesis.</p>
+        
+        <h3>The Electron Transport Chain (ETC)</h3>
+        <ul>
+            <li>High-energy electrons from carriers (NADH/FADH<sub>2</sub> in respiration; NADPH in photosynthesis) are passed sequentially down proteins in the inner membrane/thylakoid membrane.</li>
+            <li>As electrons move down the ETC, energy is harvested to pump protons (H<sup>+</sup>) across the membrane against their concentration gradient.</li>
+        </ul>
+
+        <h3>Chemiosmosis via ATP Synthase</h3>
+        <ul>
+            <li>The active pumping creates a high concentration of H<sup>+</sup> on one side of the membrane. This creates a high <strong>proton-motive force (PMF)</strong>.</li>
+            <li>Protons can only diffuse back down their electrochemical gradient into the lower-concentration compartment by passing through a specialized channel protein called <strong>ATP Synthase</strong>.</li>
+            <li>The kinetic flow of protons through ATP Synthase causes the enzyme to spin, mechanically driving the phosphorylation of ADP into ATP (ADP + P<sub>i</sub> &rarr; ATP).</li>
+        </ul>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>Oxidative Phosphorylation (Respiration)</th>
+                    <th>Photophosphorylation (Photosynthesis)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>High H<sup>+</sup> Compartment</strong></td>
+                    <td>Mitochondrial Intermembrane Space</td>
+                    <td>Thylakoid Lumen</td>
+                </tr>
+                <tr>
+                    <td><strong>Low H<sup>+</sup> Compartment</strong></td>
+                    <td>Mitochondrial Matrix</td>
+                    <td>Stroma</td>
+                </tr>
+                <tr>
+                    <td><strong>Final Electron Acceptor</strong></td>
+                    <td>Oxygen (O<sub>2</sub>), forming water (H<sub>2</sub>O)</td>
+                    <td>NADP<sup>+</sup>, forming NADPH</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="interactive-box">
+            <span class="concept-check">💡 Quick Check: What would happen to ATP production if a chemical leaked into the inner mitochondrial membrane making it completely permeable to protons?</span>
+            <button class="btn-toggle" onclick="toggleAnswer('q2')">Show Answer</button>
+            <div id="q2" class="answer">
+                ATP production would drop drastically. Protons would bypass ATP Synthase to equalize the gradient, uncoupling the ETC from ATP synthesis (energy is lost as heat instead).
+            </div>
+        </div>
+    </section>
+
+    <section class="topic-card" id="communication">
+        <h2>3. Cell Communication & Cell Cycle (Unit 4)</h2>
+        
+        <h3>Cell Signaling Pathway</h3>
+        <ol>
+            <li><strong>Reception</strong>: A signaling molecule (ligand) binds to a highly specific receptor protein (e.g., G-protein coupled receptors, Tyrosine kinases) causing it to change shape.</li>
+            <li><strong>Transduction</strong>: The signal is converted into a cellular response. This involves a cascade of molecular interactions, frequently using <strong>protein kinases</strong> (which phosphorylate and activate downstream targets) and <strong>second messengers</strong> like cAMP or Ca<sup>2+</sup> to amplify the signal.</li>
+            <li><strong>Response</strong>: The final cellular action, such as altering gene transcription, modifying an enzyme's activity, or initiating apoptosis.</li>
+        </ol>
+
+        <h3>Feedback Mechanisms</h3>
+        <ul>
+            <li><strong>Negative Feedback</strong>: Returns a system back toward a target set point (homeostasis). Example: Insulin lowering blood glucose.</li>
+            <li><strong>Positive Feedback</strong>: Amplifies responses, moving further away from the initial set point. Example: Oxytocin release during childbirth.</li>
+        </ul>
+
+        <h3>The Cell Cycle & Regulation</h3>
+        <ul>
+            <li><strong>Interphase</strong>: Composed of G<sub>1</sub> (growth), S (DNA replication), and G<sub>2</sub> (final preparation for division).</li>
+            <li><strong>M-Phase</strong>: Mitosis (nuclear division: Prophase, Metaphase, Anaphase, Telophase) and Cytokinesis (cytoplasmic division).</li>
+            <li><strong>Checkpoints</strong>: Critical regulatory points (G<sub>1</sub>, G<sub>2</sub>, and M checkpoints) controlled by interactions between <strong>Cyclins</strong> and <strong>Cyclin-Dependent Kinases (CDKs)</strong>. If regulation fails, uncontrolled cell division occurs, leading to cancer.</li>
+        </ul>
+
+        <div class="interactive-box">
+            <span class="concept-check">💡 Quick Check: During which mitotic stage do sister chromatids separate toward opposite poles?</span>
+            <button class="btn-toggle" onclick="toggleAnswer('q3')">Show Answer</button>
+            <div id="q3" class="answer">
+                Anaphase.
+            </div>
+        </div>
+    </section>
+
+    <section class="topic-card" id="heredity">
+        <h2>4. Heredity (Unit 5)</h2>
+        
+        <h3>Meiosis & Genetic Diversity</h3>
+        <p>Meiosis reduces a diploid (2n) cell to four genetically distinct haploid (1n) gametes. Diversity is introduced via three primary mechanisms:</p>
+        <ol>
+            <li><strong>Crossing Over</strong>: Exchange of genetic material between homologous non-sister chromatids during Prophase I.</li>
+            <li><strong>Independent Assortment</strong>: Random alignment and separation of homologous chromosome pairs during Metaphase I / Anaphase I.</li>
+            <li><strong>Random Fertilization</strong>: Any sperm can fuse with any egg.</li>
+        </ol>
+
+        <h3>Mendelian vs. Non-Mendelian Genetics</h3>
+        <ul>
+            <li><strong>Mendelian laws</strong>: Law of Segregation (alleles separate during gamete formation) and Law of Independent Assortment (genes on different chromosomes assort independently).</li>
+            <li><strong>Non-Mendelian exceptions</strong>:
+                <ul>
+                    <li><em>Incomplete Dominance</em>: Heterozygote displays a blended intermediate phenotype (e.g., pink flowers from red and white parents).</li>
+                    <li><em>Codominance</em>: Both alleles are fully and distinctly expressed (e.g., AB blood type).</li>
+                    <li><em>Sex-linked</em>: Genes located on sex chromosomes (usually X); unique expression patterns in males (XY) vs. females (XX).</li>
+                    <li><em>Linked Genes</em>: Genes located close together on the same chromosome that tend to be inherited together; they violate independent assortment unless unlinked by crossing over.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="interactive-box">
+            <span class="concept-check">💡 Quick Check: If a recombination frequency between two genes is determined to be 12%, what does this mean about their physical arrangement?</span>
+            <button class="btn-toggle" onclick="toggleAnswer('q4')">Show Answer</button>
+            <div id="q4" class="answer">
+                The genes are linked on the same chromosome and are located 12 map units (centimorgans) apart.
+            </div>
+        </div>
+    </section>
+
+    <section class="topic-card" id="expression">
+        <h2>5. Gene Expression & Regulation (Unit 6)</h2>
+        
+        <h3>The Central Dogma</h3>
+        <p>The flow of genetic information: DNA &rarr; RNA &rarr; Protein</p>
+        <ul>
+            <li><strong>Transcription</strong>: RNA Polymerase reads DNA template strand (3' &rarr; 5') to synthesize a complementary mRNA transcript (5' &rarr; 3').</li>
+            <li><strong>mRNA Processing (Eukaryotes only)</strong>: Addition of a 5' cap, a poly-A tail, and splicing (removal of non-coding <span class="vocab-term" title="Non-coding sequences of RNA that are spliced out.">introns</span>, joining together coding <span class="vocab-term" title="Coding sequences of RNA that remain in the final transcript.">exons</span>). Alternative splicing allows one gene to produce multiple distinct protein isoforms.</li>
+            <li><strong>Translation</strong>: Occurs at ribosomes. tRNAs carry specific amino acids matching mRNA codons via complementary anticodons to build a polypeptide chain.</li>
+        </ul>
+
+        <h3>Gene Regulation</h3>
+        <ul>
+            <li><strong>Prokaryotic Operons</strong>: Cluster of genes with a single promoter regulated as a unit.
+                <ul>
+                    <li><em>Inducible (e.g., Lac Operon)</em>: Usually off; turned on when an inducer molecule deactivates the repressor protein.</li>
+                    <li><em>Repressible (e.g., Trp Operon)</em>: Usually on; turned off when an end-product corepressor activates the repressor protein.</li>
+                </ul>
+            </li>
+            <li><strong>Eukaryotic Regulation</strong>: Much more complex. Regulated via:
+                <ul>
+                    <li><em>Epigenetics</em>: Acetylation of histones loosens DNA (increases transcription); methylation of DNA tightens it (decreases transcription).</li>
+                    <li><em>Transcription Factors</em>: Proteins that bind to specific promoters or enhancers to recruit or block RNA Polymerase.</li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="interactive-box">
+            <span class="concept-check">💡 Quick Check: If a mutation changes a codon from UCG (Serine) to UAG (Stop codon), what kind of mutation is this?</span>
+            <button class="btn-toggle" onclick="toggleAnswer('q5')">Show Answer</button>
+            <div id="q5" class="answer">
+                A nonsense mutation, which results in a prematurely truncated, likely nonfunctional protein.
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+    function toggleAnswer(id) {
+        const answerDiv = document.getElementById(id);
+        answerDiv.classList.toggle('show');
+        
+        const button = answerDiv.previousElementSibling;
+        if(answerDiv.classList.contains('show')) {
+            button.textContent = "Hide Answer";
+        } else {
+            button.textContent = "Show Answer";
+        }
+    }
+</script>
+
+</body>
+</html>
